@@ -1,0 +1,51 @@
+---
+import { getCollection } from "astro:content";
+
+const works = (await getCollection("works")).sort(
+  (a, b) => b.data.year - a.data.year
+);
+---
+
+<section id="works" class="border-b border-cream/10 bg-gradient-to-b from-black/40 to-black/60 py-16 sm:py-20">
+  <div class="section-grid flex flex-col gap-8">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div class="space-y-2">
+        <p class="pill">Selected works</p>
+        <h2 class="text-2xl font-semibold text-cream sm:text-3xl">Stories that travel light and linger long.</h2>
+        <p class="max-w-2xl text-sm text-cream/80">Desert breath, neon rain, polar hush.</p>
+      </div>
+      <a
+        href="#contact"
+        class="inline-flex items-center gap-2 rounded-full border border-cream/20 px-3.5 py-1.5 text-[11px] font-semibold text-cream transition hover:border-terra hover:text-terra focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra"
+      >
+        View all works
+      </a>
+    </div>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {works.map((entry) => (
+        <article class="group relative overflow-hidden rounded-2xl border border-cream/20 bg-cream/5 shadow-glow transition hover:-translate-y-1 hover:border-terra/50">
+          <div class="relative h-64 overflow-hidden">
+            <img
+              src={entry.data.image}
+              alt={`${entry.data.title} cover`}
+              loading="lazy"
+              class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
+            <div class="absolute left-4 top-4 rounded-full bg-ink/70 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-cream/85">
+              {entry.data.category}
+            </div>
+          </div>
+          <div class="flex flex-col gap-3 p-5">
+            <div class="flex items-center justify-between text-sm text-cream/70">
+              <span>{entry.data.location}</span>
+              <span>{entry.data.year}</span>
+            </div>
+            <h3 class="text-xl font-semibold text-cream">{entry.data.title}</h3>
+            <p class="text-cream/80">{entry.data.summary}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

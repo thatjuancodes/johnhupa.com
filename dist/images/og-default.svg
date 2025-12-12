@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="John Hupa photographer and storyteller">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c0c0e" />
+      <stop offset="60%" stop-color="#1a181d" />
+      <stop offset="100%" stop-color="#b49b7d" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#g1)" />
+  <circle cx="260" cy="190" r="180" fill="rgba(255,255,255,0.08)" />
+  <circle cx="980" cy="450" r="140" fill="rgba(255,255,255,0.10)" />
+  <text x="140" y="360" fill="#f2ede4" font-family="Space Grotesk, sans-serif" font-size="52" letter-spacing="8">
+    JOHN HUPA
+  </text>
+  <text x="140" y="430" fill="#f2ede4" font-family="Playfair Display, serif" font-size="82">
+    Photography & Story
+  </text>
+</svg>

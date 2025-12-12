@@ -1,0 +1,19 @@
+---
+import Layout from "../components/layout/Layout.astro";
+import Hero from "../components/sections/Hero.astro";
+import Philosophy from "../components/sections/Philosophy.astro";
+import Works from "../components/sections/Works.astro";
+import Events from "../components/sections/Events.astro";
+import Blog from "../components/sections/Blog.astro";
+import Contact from "../components/sections/Contact.astro";
+import { siteConfig } from "../lib/site";
+---
+
+<Layout title={siteConfig.title} description={siteConfig.description} canonical={siteConfig.url}>
+  <Hero />
+  <Philosophy />
+  <Works />
+  <Events />
+  <Blog />
+  <Contact />
+</Layout>

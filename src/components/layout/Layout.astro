@@ -1,0 +1,70 @@
+---
+import "../../styles/global.css";
+import { siteConfig } from "../../lib/site";
+import Navbar from "./Navbar.astro";
+import Footer from "./Footer.astro";
+
+type Props = {
+  title?: string;
+  description?: string;
+  canonical?: string;
+};
+
+const { title, description, canonical } = Astro.props as Props;
+
+const pageTitle = title ?? siteConfig.title;
+const pageDescription = description ?? siteConfig.description;
+const canonicalUrl =
+  canonical ??
+  new URL(Astro.url.pathname, siteConfig.url ?? Astro.site?.href ?? "").toString();
+const ogImage = `${siteConfig.url}/images/og-default.svg`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="bg-ink">
+    <Navbar />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <script is:inline>
+      const header = document.querySelector(".nav-bar");
+      const hero = document.querySelector("#top");
+      const setVisible = (visible) => {
+        document.body.classList.toggle("nav-visible", visible);
+      };
+
+      if (!header) {
+        setVisible(true);
+      } else if (!hero) {
+        setVisible(true);
+      } else {
+        const observer = new IntersectionObserver(
+          ([entry]) => {
+            setVisible(!entry.isIntersecting);
+          },
+          { threshold: 0.35 }
+        );
+        observer.observe(hero);
+      }
+    </script>
+  </body>
+</html>

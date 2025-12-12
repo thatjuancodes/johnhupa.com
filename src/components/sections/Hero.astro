@@ -1,0 +1,89 @@
+---
+import { siteConfig } from "../../lib/site";
+const heroImages = [
+  "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=2000",
+  "https://images.pexels.com/photos/1382731/pexels-photo-1382731.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=2000",
+  "https://images.pexels.com/photos/1183266/pexels-photo-1183266.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=2000",
+];
+---
+
+<section id="top" class="relative min-h-screen overflow-hidden border-b border-cream/10">
+  <div class="absolute inset-0">
+    {heroImages.map((src, index) => (
+      <div
+        class="hero-slide"
+        style={`background-image: url('${src}'); animation-delay: ${index * 8}s;`}
+        aria-hidden="true"
+      />
+    ))}
+    <div class="absolute inset-0 bg-gradient-to-b from-ink/75 via-ink/65 to-ink/85" />
+  </div>
+
+  <div class="relative">
+    <p class="absolute right-6 top-6 text-sm font-semibold uppercase tracking-[0.26em] text-cream/80 sm:right-8 sm:top-8">
+      JOHN HUPA
+    </p>
+    <div class="section-grid flex min-h-screen items-end pb-16 pt-24 sm:pt-32">
+      <div class="max-w-3xl space-y-5">
+        <div class="space-y-2.5">
+          <span class="pill">Photographer · Storyteller</span>
+          <h1 class="text-2xl font-semibold leading-tight text-cream sm:text-3xl lg:text-4xl">
+            Let me tell a story that captures you
+          </h1>
+          <p class="max-w-lg text-sm text-cream/85">
+            moments and people written in stillness and light
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a
+            href="#works"
+            class="inline-flex items-center rounded-full bg-terra px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink shadow-glow transition hover:translate-y-[-1px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra"
+          >
+            View works
+          </a>
+          <a
+            href={siteConfig.social.calendly}
+            class="inline-flex items-center rounded-full border border-cream/30 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-cream transition hover:border-terra hover:text-terra focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra"
+          >
+            Book a meeting
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.02);
+      animation: heroFade 24s infinite;
+      will-change: opacity, transform;
+    }
+
+    @keyframes heroFade {
+      0% {
+        opacity: 0;
+      }
+      1% {
+        opacity: 1;
+        transform: scale(1.02);
+      }
+      30% {
+        opacity: 1;
+        transform: scale(1.08);
+      }
+      32% {
+        opacity: 0;
+        transform: scale(1.1);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.02);
+      }
+    }
+  </style>
+</section>

@@ -1,0 +1,55 @@
+---
+import { siteConfig } from "../../lib/site";
+---
+
+<footer class="border-t border-cream/10 bg-black/40">
+  <div class="section-grid flex flex-col gap-8 py-10 sm:flex-row sm:items-center sm:justify-between">
+    <div class="space-y-3">
+      <p class="text-sm uppercase tracking-[0.2em] text-cream/70">John Hupa</p>
+      <p class="max-w-xl text-sm text-cream/80">
+        Cinematic visuals and narrative-rich storytelling for brands, publications, and curious minds around the world.
+      </p>
+      <p class="text-xs text-cream/60">© {new Date().getFullYear()} John Hupa. All rights reserved.</p>
+    </div>
+    <div class="flex flex-col gap-4 sm:items-end">
+      <div class="flex gap-3 text-sm text-cream/80">
+        {siteConfig.navigation.map((item) => (
+          <a
+            href={item.href}
+            class="transition hover:text-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra"
+          >
+            {item.label}
+          </a>
+        ))}
+      </div>
+      <div class="flex items-center gap-3">
+        <a
+          href={siteConfig.social.instagram}
+          aria-label="Instagram"
+          class="rounded-full border border-cream/20 p-2 text-cream/80 transition hover:border-terra hover:text-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+          </svg>
+        </a>
+        <a
+          href={siteConfig.social.facebook}
+          aria-label="Facebook"
+          class="rounded-full border border-cream/20 p-2 text-cream/80 transition hover:border-terra hover:text-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+          </svg>
+        </a>
+        <a
+          href={siteConfig.social.calendly}
+          class="rounded-full bg-terra px-4 py-2 text-sm font-semibold text-ink shadow-glow transition hover:translate-y-[-1px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra"
+        >
+          Book John
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
