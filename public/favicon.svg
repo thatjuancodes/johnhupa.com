@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect x="8" y="16" width="48" height="32" rx="6" ry="6" fill="#b49b7d"/>
-  <rect x="14" y="22" width="36" height="20" rx="10" ry="10" fill="#0c0c0e"/>
-  <circle cx="32" cy="32" r="9" fill="#b49b7d"/>
-  <circle cx="32" cy="32" r="5" fill="#0c0c0e"/>
-  <rect x="22" y="14" width="20" height="4" rx="2" fill="#f2ede4"/>
+  <rect width="64" height="64" rx="12" fill="#3A2E2A"/>
+  <text x="50%" y="52%" text-anchor="middle" fill="#F2EFE7" font-family="Literata, serif" font-size="32" font-weight="700" dy=".1em">
+    J
+  </text>
 </svg>
